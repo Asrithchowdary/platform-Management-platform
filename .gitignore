@@ -26,3 +26,6 @@ frontend/.env
 
 # Local git bundles
 *.bundle
+
+# Demo recordings
+/demo-walkthrough.*
