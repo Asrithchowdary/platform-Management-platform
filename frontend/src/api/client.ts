@@ -59,8 +59,12 @@ export async function request<T>(path: string, options: RequestInit = {}): Promi
   if (!response.ok) {
     const body = data as { error?: { message?: string; code?: string; details?: unknown } } | null
     const error = body?.error
+    const fallback =
+      response.status >= 500
+        ? 'The API server is not reachable. Make sure the backend is running on port 8000.'
+        : 'Something went wrong. Please try again.'
     throw new ApiError(
-      error?.message ?? 'Something went wrong. Please try again.',
+      error?.message ?? fallback,
       response.status,
       error?.code ?? 'error',
       error?.details,
