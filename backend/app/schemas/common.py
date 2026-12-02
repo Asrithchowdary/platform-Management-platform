@@ -22,3 +22,12 @@ class ErrorResponse(BaseModel):
 
 class MessageResponse(BaseModel):
     message: str
+
+def strip_required(value: str | None) -> str | None:
+    """Trim surrounding whitespace and reject blank strings."""
+    if value is None:
+        return None
+    cleaned = value.strip()
+    if not cleaned:
+        raise ValueError("must not be blank")
+    return cleaned

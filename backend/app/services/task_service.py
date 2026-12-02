@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 
 from sqlalchemy.orm import Session
 
-from app.core.exceptions import NotFoundError, ValidationFailedError
+from app.core.exceptions import ValidationFailedError
 from app.models.task import Task, TaskStatus
 from app.models.user import User
 from app.repositories import projects as project_repo
@@ -15,7 +15,7 @@ from app.schemas.task import TaskCreate, TaskListResponse, TaskOut, TaskUpdate
 def _validate_assignee(db: Session, project_id: int, assignee_id: int) -> None:
     user = user_repo.get_by_id(db, assignee_id)
     if user is None:
-        raise NotFoundError("The selected assignee does not exist")
+        raise ValidationFailedError("The selected assignee does not exist")
     if project_repo.get_membership(db, project_id, assignee_id) is None:
         raise ValidationFailedError("The assignee must be a member of the project")
 

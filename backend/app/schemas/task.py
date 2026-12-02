@@ -1,10 +1,10 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.models.task import TaskPriority, TaskStatus
-from app.schemas.common import PaginationMeta
+from app.schemas.common import PaginationMeta, strip_required
 from app.schemas.user import UserOut
 
 
@@ -15,6 +15,11 @@ class TaskCreate(BaseModel):
     assignee_id: int | None = None
     due_date: datetime | None = None
 
+    @field_validator("title")
+    @classmethod
+    def _clean_title(cls, value: str) -> str:
+        return strip_required(value)  # type: ignore[return-value]
+
 
 class TaskUpdate(BaseModel):
     title: str | None = Field(default=None, min_length=1, max_length=200)
@@ -23,6 +28,11 @@ class TaskUpdate(BaseModel):
     status: TaskStatus | None = None
     assignee_id: int | None = None
     due_date: datetime | None = None
+
+    @field_validator("title")
+    @classmethod
+    def _clean_title(cls, value: str | None) -> str | None:
+        return strip_required(value)
 
 
 class TaskOut(BaseModel):
