@@ -16,3 +16,10 @@ frontend/.env
 # Editor
 .vscode/
 .DS_Store
+
+# Local databases
+*.db
+
+# Test / tooling caches
+.pytest_cache/
+.ruff_cache/

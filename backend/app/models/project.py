@@ -46,7 +46,6 @@ class ProjectMember(Base):
     __tablename__ = "project_members"
     __table_args__ = (
         UniqueConstraint("project_id", "user_id", name="uq_project_member"),
-        Index("ix_project_members_user", "user_id"),
     )
 
     id = Column(Integer, primary_key=True, index=True)
