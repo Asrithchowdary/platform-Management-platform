@@ -4,7 +4,7 @@ import pytest
 
 
 @pytest.fixture
-def workspace(client, register, auth_header, create_project, add_member):
+def ws(client, register, auth_header, create_project, add_member):
     owner = register("owner")
     member = register("member")
     other_member = register("other")
