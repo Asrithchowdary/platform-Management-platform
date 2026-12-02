@@ -376,3 +376,7 @@ Current status: **31 passing**.
   task relationships. There is intentionally no role table or role hierarchy.
 - **Frontend state** — server data is fetched per screen with small hooks rather
   than a global cache, keeping the dependency surface minimal for this scope.
+
+## Deployment
+
+See [DEPLOY.md](DEPLOY.md) for a production runbook (VPS + Docker Compose + Caddy HTTPS).
